@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Audio Transcription API dashboard - drag and drop upload, Whisper model selector, language selector, GPU device selection, AI summary controls">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="10" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+
+  <!-- header -->
+  <g text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="600" y="58" font-size="34" font-weight="800">🎙️ Audio Transcription API</text>
+    <text x="600" y="88" font-size="16" font-weight="400" opacity="0.92">AI-Powered Audio to Text with Whisper &amp; LLM Analysis</text>
+  </g>
+
+  <!-- main card -->
+  <g transform="translate(120,120)" filter="url(#card-shadow)">
+    <rect x="0" y="0" rx="16" ry="16" width="960" height="740" fill="#ffffff"/>
+
+    <!-- Section: Settings -->
+    <text x="32" y="50" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#333">⚙️ Settings</text>
+    <line x1="32" y1="62" x2="928" y2="62" stroke="#e0e0e0" stroke-width="2"/>
+
+    <!-- Form row 1 -->
+    <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#333">
+      <!-- Whisper Model -->
+      <g transform="translate(32,90)">
+        <text x="0" y="0" font-weight="700">Whisper Model</text>
+        <rect x="0" y="10" width="200" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">Base (74M · Balanced)</text>
+        <path d="M180 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Language -->
+      <g transform="translate(252,90)">
+        <text x="0" y="0" font-weight="700">Language</text>
+        <rect x="0" y="10" width="200" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">Auto-detect</text>
+        <path d="M180 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Task -->
+      <g transform="translate(472,90)">
+        <text x="0" y="0" font-weight="700">Task</text>
+        <rect x="0" y="10" width="200" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">Transcribe</text>
+        <path d="M180 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Device -->
+      <g transform="translate(692,90)">
+        <text x="0" y="0" font-weight="700">Device</text>
+        <rect x="0" y="10" width="204" height="42" rx="8" ry="8" fill="#ffffff" stroke="#667eea" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">GPU (CUDA) — auto</text>
+        <path d="M184 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Section: AI Analysis -->
+    <text x="32" y="190" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#333">🤖 AI Analysis</text>
+    <line x1="32" y1="202" x2="928" y2="202" stroke="#e0e0e0" stroke-width="2"/>
+
+    <!-- checkbox: summary -->
+    <g transform="translate(32,224)">
+      <rect x="0" y="0" rx="8" ry="8" width="430" height="48" fill="#f8f9fa"/>
+      <rect x="14" y="14" width="20" height="20" rx="4" ry="4" fill="#667eea"/>
+      <path d="M19 24 l4 4 l8 -8" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="46" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#333">Generate AI Summary</text>
+    </g>
+    <!-- checkbox: keywords -->
+    <g transform="translate(478,224)">
+      <rect x="0" y="0" rx="8" ry="8" width="450" height="48" fill="#f8f9fa"/>
+      <rect x="14" y="14" width="20" height="20" rx="4" ry="4" fill="#667eea"/>
+      <path d="M19 24 l4 4 l8 -8" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="46" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#333">Extract Keywords</text>
+    </g>
+
+    <!-- LLM model + style row -->
+    <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#333">
+      <g transform="translate(32,288)">
+        <text x="0" y="0" font-weight="700">LLM Model</text>
+        <rect x="0" y="10" width="430" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">Llama 3.2 (Ollama · local)</text>
+        <path d="M410 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(478,288)">
+        <text x="0" y="0" font-weight="700">Summary Style</text>
+        <rect x="0" y="10" width="450" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+        <text x="14" y="36" font-size="14" fill="#333">Concise</text>
+        <path d="M430 30 l8 8 l8 -8" stroke="#777" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- API key row -->
+    <g transform="translate(32,360)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#333">
+      <text x="0" y="0" font-weight="700">API Secret Key</text>
+      <rect x="0" y="10" width="896" height="42" rx="8" ry="8" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+      <text x="14" y="36" font-size="14" fill="#999" font-style="italic">Enter your API key…</text>
+      <text x="870" y="36" font-size="18" fill="#999">🔒</text>
+    </g>
+
+    <!-- Section: Upload Audio -->
+    <text x="32" y="460" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#333">📁 Upload Audio</text>
+    <line x1="32" y1="472" x2="928" y2="472" stroke="#e0e0e0" stroke-width="2"/>
+
+    <!-- Upload zone -->
+    <g transform="translate(32,492)">
+      <rect x="0" y="0" rx="15" ry="15" width="896" height="160" fill="#f8f9ff" stroke="#667eea" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="448" y="56" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="48">📤</text>
+      <text x="448" y="100" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#333">Drag &amp; Drop Audio File Here</text>
+      <text x="448" y="124" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#666">or click to browse</text>
+      <text x="448" y="144" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#999">MP3, WAV, M4A, FLAC, OGG, AAC</text>
+    </g>
+
+    <!-- Big CTA button -->
+    <g transform="translate(32,672)">
+      <rect x="0" y="0" rx="10" ry="10" width="896" height="48" fill="url(#btn)"/>
+      <text x="448" y="30" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">🚀 Start Transcription</text>
+    </g>
+  </g>
+
+  <!-- footer caption -->
+  <text x="600" y="884" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" opacity="0.7">Self-hosted · Privacy-first · Runs on your own hardware</text>
+</svg>

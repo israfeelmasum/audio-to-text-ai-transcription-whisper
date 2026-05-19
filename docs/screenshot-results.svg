@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Audio Transcription API results - language detection, duration, processing time, AI-generated summary and keyword tags">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="10" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+
+  <!-- header -->
+  <g text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="600" y="58" font-size="34" font-weight="800">🎙️ Audio Transcription API</text>
+    <text x="600" y="88" font-size="16" font-weight="400" opacity="0.92">Results</text>
+  </g>
+
+  <!-- results card -->
+  <g transform="translate(120,120)" filter="url(#card-shadow)">
+    <rect x="0" y="0" rx="16" ry="16" width="960" height="740" fill="#ffffff"/>
+
+    <text x="32" y="48" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#333">✨ Results</text>
+
+    <!-- Stats row -->
+    <g transform="translate(32,80)">
+      <g>
+        <rect x="0" y="0" rx="10" ry="10" width="290" height="86" fill="#f8f9fa"/>
+        <text x="145" y="38" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#667eea">en</text>
+        <text x="145" y="64" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#666">Language detected</text>
+      </g>
+      <g transform="translate(302,0)">
+        <rect x="0" y="0" rx="10" ry="10" width="290" height="86" fill="#f8f9fa"/>
+        <text x="145" y="38" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#667eea">63.4s</text>
+        <text x="145" y="64" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#666">Audio duration</text>
+      </g>
+      <g transform="translate(604,0)">
+        <rect x="0" y="0" rx="10" ry="10" width="292" height="86" fill="#f8f9fa"/>
+        <text x="146" y="38" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#667eea">4.1s</text>
+        <text x="146" y="64" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#666">Processing (GPU)</text>
+      </g>
+    </g>
+
+    <!-- Transcription block -->
+    <g transform="translate(32,200)">
+      <rect x="0" y="0" rx="10" ry="10" width="896" height="200" fill="#f8f9fa"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#333">📝 Transcription</text>
+      <g transform="translate(20,46)">
+        <rect x="0" y="0" rx="8" ry="8" width="856" height="138" fill="#ffffff"/>
+        <rect x="0" y="0" width="4" height="138" fill="#667eea" rx="2"/>
+        <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#333">
+          <text x="20" y="28">Welcome to the Audio Transcription API. This system uses OpenAI's Whisper model</text>
+          <text x="20" y="52">to convert speech to text with high accuracy across more than 100 languages. It</text>
+          <text x="20" y="76">supports CPU and GPU inference, optional translation to English, and pairs with a</text>
+          <text x="20" y="100">local LLM through Ollama to generate concise summaries and extract key topics.</text>
+          <text x="20" y="124">Every request runs entirely on your own hardware — no data leaves the server.</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Summary block -->
+    <g transform="translate(32,420)">
+      <rect x="0" y="0" rx="10" ry="10" width="896" height="130" fill="#f8f9fa"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#333">💡 AI Summary</text>
+      <g transform="translate(20,46)">
+        <rect x="0" y="0" rx="8" ry="8" width="856" height="68" fill="#ffffff"/>
+        <rect x="0" y="0" width="4" height="68" fill="#667eea" rx="2"/>
+        <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#333">
+          <text x="20" y="26">A self-hosted speech-to-text service powered by Whisper and a local LLM.</text>
+          <text x="20" y="50">Supports 100+ languages, GPU acceleration, and generates summaries on-device.</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Keywords -->
+    <g transform="translate(32,570)">
+      <rect x="0" y="0" rx="10" ry="10" width="896" height="140" fill="#f8f9fa"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#333">🔑 Keywords</text>
+
+      <g transform="translate(20,52)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">
+        <g>
+          <rect x="0" y="0" rx="16" ry="16" width="130" height="32" fill="#667eea"/>
+          <text x="65" y="21" text-anchor="middle">speech-to-text</text>
+        </g>
+        <g transform="translate(140,0)">
+          <rect x="0" y="0" rx="16" ry="16" width="80" height="32" fill="#667eea"/>
+          <text x="40" y="21" text-anchor="middle">Whisper</text>
+        </g>
+        <g transform="translate(230,0)">
+          <rect x="0" y="0" rx="16" ry="16" width="120" height="32" fill="#667eea"/>
+          <text x="60" y="21" text-anchor="middle">self-hosted</text>
+        </g>
+        <g transform="translate(360,0)">
+          <rect x="0" y="0" rx="16" ry="16" width="160" height="32" fill="#667eea"/>
+          <text x="80" y="21" text-anchor="middle">GPU acceleration</text>
+        </g>
+        <g transform="translate(530,0)">
+          <rect x="0" y="0" rx="16" ry="16" width="160" height="32" fill="#667eea"/>
+          <text x="80" y="21" text-anchor="middle">multilingual (100+)</text>
+        </g>
+        <g transform="translate(700,0)">
+          <rect x="0" y="0" rx="16" ry="16" width="150" height="32" fill="#667eea"/>
+          <text x="75" y="21" text-anchor="middle">Ollama summary</text>
+        </g>
+        <g transform="translate(0,44)">
+          <rect x="0" y="0" rx="16" ry="16" width="100" height="32" fill="#667eea"/>
+          <text x="50" y="21" text-anchor="middle">FastAPI</text>
+        </g>
+        <g transform="translate(110,44)">
+          <rect x="0" y="0" rx="16" ry="16" width="110" height="32" fill="#667eea"/>
+          <text x="55" y="21" text-anchor="middle">Prometheus</text>
+        </g>
+        <g transform="translate(230,44)">
+          <rect x="0" y="0" rx="16" ry="16" width="100" height="32" fill="#667eea"/>
+          <text x="50" y="21" text-anchor="middle">privacy</text>
+        </g>
+        <g transform="translate(340,44)">
+          <rect x="0" y="0" rx="16" ry="16" width="120" height="32" fill="#667eea"/>
+          <text x="60" y="21" text-anchor="middle">translation</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <text x="600" y="884" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" opacity="0.7">Output captured from /api/transcribe · base model · GPU</text>
+</svg>

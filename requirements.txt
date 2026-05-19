@@ -1,0 +1,23 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+openai-whisper==20231117
+torch==2.1.0
+torchaudio==2.1.0
+requests==2.31.0
+python-dotenv==1.0.0
+
+# Required by Whisper
+numpy==1.24.3
+numba==0.58.1
+scipy==1.11.4
+librosa==0.10.1
+soundfile==0.12.1
+ffmpeg-python==0.2.0
+
+# Additional dependencies
+more-itertools==10.1.0
+tiktoken==0.5.1
+regex==2023.10.3
+tqdm==4.66.1
+prometheus_client==0.16.0

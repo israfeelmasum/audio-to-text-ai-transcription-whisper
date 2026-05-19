@@ -1,0 +1,91 @@
+# =============================================================================
+# Audio Transcription API - .gitignore
+# =============================================================================
+
+# --- Secrets / local config --------------------------------------------------
+.env.*.local
+docker/.env
+*.pem
+*.key
+secrets/
+
+# --- Runtime data ------------------------------------------------------------
+uploads/
+models/
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+
+# Keep folder structure for runtime dirs
+!uploads/.gitkeep
+!models/.gitkeep
+!logs/.gitkeep
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- Virtual environments ----------------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+.virtualenv/
+
+# --- Backups / artifacts -----------------------------------------------------
+*.bak
+*.tmp
+*~
+*.swp
+*.swo
+*.orig
+* - Copy.*
+
+# --- IDE / editor ------------------------------------------------------------
+.idea/
+*.iml
+*.sublime-*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Docker ------------------------------------------------------------------
+*.tar
+*.tar.gz
+
+# --- Whisper / model cache ---------------------------------------------------
+.cache/
+~/.cache/whisper/
+*.pt
+*.bin
+
+# --- Tool / agent configs ----------------------------------------------------
+.claude/
+.cursor/
+.aider*
+
+# --- Misc local stubs --------------------------------------------------------
+naming
+transferring
+exporting
+writing
+CACHED
+[internal]
+=
+config.bat
+node_modules

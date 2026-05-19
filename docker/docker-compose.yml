@@ -1,0 +1,46 @@
+services:
+  audio-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gpu
+    image: audio-transcription-api:gpu-latest
+    environment:
+      - API_SECRET_KEY=${API_SECRET_KEY}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - FFMPEG_PATH=/usr/bin
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    volumes:
+      - ../uploads:/app/uploads
+      - ../models:/app/models
+      - ../logs:/app/logs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - traefik-public
+      - ollama_internal
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-public"
+      - "traefik.http.routers.audio-api.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.audio-api.entrypoints=websecure"
+      - "traefik.http.routers.audio-api.tls=true"
+      - "traefik.http.routers.audio-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.audio-api.loadbalancer.server.port=8000"
+      - "traefik.http.middlewares.audio-redirect-https.redirectscheme.scheme=https"
+      - "traefik.http.routers.audio-http.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.audio-http.entrypoints=web"
+      - "traefik.http.routers.audio-http.middlewares=audio-redirect-https"
+      - "traefik.http.routers.audio-http.service=audio-api"
+    restart: unless-stopped
+
+networks:
+  traefik-public:
+    external: true
+  ollama_internal:
+    external: true

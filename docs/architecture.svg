@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Audio Transcription API architecture - browser uploads audio to FastAPI which calls Whisper on GPU and Ollama for summary, with Prometheus metrics and Traefik HTTPS proxy">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f8ff"/>
+      <stop offset="100%" stop-color="#eef0fb"/>
+    </linearGradient>
+    <linearGradient id="api" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#667eea"/>
+    </marker>
+    <filter id="box-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dx="0" dy="4" result="b"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="560" fill="url(#bg)"/>
+
+  <text x="600" y="50" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#333">Architecture</text>
+  <text x="600" y="78" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#666">FastAPI · Whisper · Ollama · Prometheus · Traefik</text>
+
+  <!-- Client -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="60" y="220" rx="14" ry="14" width="180" height="110" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="150" y="252" text-anchor="middle" font-size="30">🌐</text>
+    <text x="150" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Browser / Client</text>
+    <text x="150" y="304" text-anchor="middle" font-size="12" fill="#666">HTML dashboard · curl · cURL</text>
+    <text x="150" y="320" text-anchor="middle" font-size="12" fill="#666">multipart/form-data</text>
+  </g>
+
+  <!-- Traefik -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="300" y="220" rx="14" ry="14" width="180" height="110" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="390" y="252" text-anchor="middle" font-size="30">🔒</text>
+    <text x="390" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Traefik</text>
+    <text x="390" y="304" text-anchor="middle" font-size="12" fill="#666">TLS · Let's Encrypt</text>
+    <text x="390" y="320" text-anchor="middle" font-size="12" fill="#666">reverse proxy</text>
+  </g>
+
+  <!-- FastAPI (centerpiece) -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="540" y="200" rx="16" ry="16" width="220" height="150" fill="url(#api)"/>
+    <text x="650" y="240" text-anchor="middle" font-size="32">⚡</text>
+    <text x="650" y="272" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">FastAPI</text>
+    <text x="650" y="294" text-anchor="middle" font-size="12" fill="#ffffff" opacity="0.95">main.py · uvicorn</text>
+    <text x="650" y="314" text-anchor="middle" font-size="12" fill="#ffffff" opacity="0.95">/api/transcribe · /health</text>
+    <text x="650" y="332" text-anchor="middle" font-size="12" fill="#ffffff" opacity="0.95">/metrics · /debug/gpu</text>
+  </g>
+
+  <!-- Whisper -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="830" y="120" rx="14" ry="14" width="200" height="110" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="930" y="152" text-anchor="middle" font-size="30">🎙️</text>
+    <text x="930" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#333">OpenAI Whisper</text>
+    <text x="930" y="204" text-anchor="middle" font-size="12" fill="#666">tiny / base / small / med / large</text>
+    <text x="930" y="220" text-anchor="middle" font-size="12" fill="#666">torch · CUDA · CPU</text>
+  </g>
+
+  <!-- Ollama -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="830" y="250" rx="14" ry="14" width="200" height="110" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="930" y="282" text-anchor="middle" font-size="30">🦙</text>
+    <text x="930" y="312" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Ollama LLM</text>
+    <text x="930" y="334" text-anchor="middle" font-size="12" fill="#666">Llama 3.2 · Mistral · Qwen 2.5</text>
+    <text x="930" y="350" text-anchor="middle" font-size="12" fill="#666">summaries · keywords</text>
+  </g>
+
+  <!-- Prometheus -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="830" y="380" rx="14" ry="14" width="200" height="100" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="930" y="412" text-anchor="middle" font-size="28">📊</text>
+    <text x="930" y="440" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Prometheus</text>
+    <text x="930" y="462" text-anchor="middle" font-size="12" fill="#666">transcription · GPU memory</text>
+  </g>
+
+  <!-- Storage -->
+  <g filter="url(#box-shadow)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="540" y="400" rx="14" ry="14" width="220" height="100" fill="#ffffff" stroke="#e0e3f0" stroke-width="2"/>
+    <text x="650" y="432" text-anchor="middle" font-size="28">💾</text>
+    <text x="650" y="460" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Persistent volumes</text>
+    <text x="650" y="482" text-anchor="middle" font-size="12" fill="#666">models · uploads · logs</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#667eea" stroke-width="2.4" fill="none">
+    <line x1="240" y1="275" x2="298" y2="275" marker-end="url(#arrow)"/>
+    <line x1="480" y1="275" x2="538" y2="275" marker-end="url(#arrow)"/>
+    <line x1="760" y1="240" x2="828" y2="190" marker-end="url(#arrow)"/>
+    <line x1="760" y1="295" x2="828" y2="305" marker-end="url(#arrow)"/>
+    <line x1="760" y1="340" x2="828" y2="420" marker-end="url(#arrow)"/>
+    <line x1="650" y1="350" x2="650" y2="398" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- arrow labels -->
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#667eea" font-weight="600">
+    <text x="269" y="265" text-anchor="middle">HTTPS</text>
+    <text x="509" y="265" text-anchor="middle">HTTP</text>
+    <text x="800" y="200" text-anchor="middle">infer</text>
+    <text x="800" y="285" text-anchor="middle">summarize</text>
+    <text x="800" y="395" text-anchor="middle">metrics</text>
+  </g>
+</svg>

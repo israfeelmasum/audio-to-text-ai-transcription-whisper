@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Transcription API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .form-group select,
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .checkbox-label:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .upload-zone {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .upload-zone:hover {
+            background: #f8f9ff;
+            border-color: #764ba2;
+        }
+
+        .upload-zone.dragover {
+            background: #f0f0ff;
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .result-box h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .transcription-text {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .keyword-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #c3e6cb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .section-title {
+            color: #333;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        #fileName {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎙️ Audio Transcription API</h1>
+            <p>AI-Powered Audio to Text with Whisper & LLM Analysis</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card">
+            <h2 class="section-title">⚙️ Settings</h2>
+
+            <!-- Settings Form -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Whisper Model</label>
+                    <select id="whisperModel">
+                        <option value="tiny">Tiny (39M - Fastest)</option>
+                        <option value="base" selected>Base (74M - Balanced)</option>
+                        <option value="small">Small (244M)</option>
+                        <option value="medium">Medium (769M)</option>
+                        <option value="large-v2">Large V2 (1.5B)</option>
+                        <option value="large-v3">Large V3 (1.5B - Best)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Language</label>
+                    <select id="language">
+                        <option value="">Auto-detect</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="bn">Bengali</option>
+                        <option value="hi">Hindi</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Task</label>
+                    <select id="task">
+                        <option value="transcribe" selected>Transcribe</option>
+                        <option value="translate">Translate to English</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Device</label>
+                    <select id="device">
+                        <option value="auto" selected>Auto</option>
+                        <option value="cuda">GPU (CUDA)</option>
+                        <option value="cpu">CPU</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="section-title">🤖 AI Analysis</h3>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="generateSummary">
+                <span>Generate AI Summary</span>
+            </label>
+
+            <div class="form-grid" style="margin-top: 15px;">
+                <div class="form-group">
+                    <label>LLM Model</label>
+                    <select id="summaryModel">
+                        <option value="llama3.2" selected>Llama 3.2</option>
+                        <option value="mistral">Mistral 7B</option>
+                        <option value="qwen2.5">Qwen 2.5</option>
+                        <option value="gemma2">Gemma 2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Summary Style</label>
+                    <select id="summaryStyle">
+                        <option value="concise" selected>Concise</option>
+                        <option value="detailed">Detailed</option>
+                        <option value="bullet_points">Bullet Points</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="checkbox-label" style="margin-top: 15px;">
+                <input type="checkbox" id="extractKeywords">
+                <span>Extract Keywords</span>
+            </label>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>API Secret Key</label>
+                <input type="password" id="apiKey" placeholder="Enter your API key" autocomplete="off">
+            </div>
+
+            <h2 class="section-title">📁 Upload Audio</h2>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">📤</div>
+                <h3>Drag & Drop Audio File Here</h3>
+                <p style="margin: 10px 0; color: #666;">or click to browse</p>
+                <p style="font-size: 0.9em; color: #999;">MP3, WAV, M4A, FLAC, OGG, AAC</p>
+                <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+            </div>
+
+            <div id="fileName" class="hidden"></div>
+
+            <button class="btn btn-primary" id="transcribeBtn" disabled>
+                🚀 Start Transcription
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="card hidden">
+            <div class="loading">
+                <div class="spinner"></div>
+                <h3>Processing Audio...</h3>
+                <p style="color: #666; margin-top: 10px;">This may take a moment</p>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultSection" class="card hidden">
+            <h2 style="margin-bottom: 20px;">✨ Results</h2>
+
+            <div class="stats" id="statsSection"></div>
+
+            <div id="transcriptionSection" class="result-box hidden">
+                <h3>📝 Transcription</h3>
+                <div class="transcription-text" id="transcriptionText"></div>
+            </div>
+
+            <div id="summarySection" class="result-box hidden">
+                <h3>💡 AI Summary</h3>
+                <div class="transcription-text" id="summaryText"></div>
+            </div>
+
+            <div id="keywordsSection" class="result-box hidden">
+                <h3>🔑 Keywords</h3>
+                <div class="keywords" id="keywordsList"></div>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="errorSection" class="card hidden">
+            <div class="alert alert-error" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // Get current host for API calls
+        const API_URL = window.location.origin;
+        let selectedFile = null;
+
+        // Elements
+        const uploadZone = document.getElementById('uploadZone');
+        const audioFileInput = document.getElementById('audioFile');
+        const transcribeBtn = document.getElementById('transcribeBtn');
+        const fileNameDisplay = document.getElementById('fileName');
+        const loadingSection = document.getElementById('loadingSection');
+        const resultSection = document.getElementById('resultSection');
+        const errorSection = document.getElementById('errorSection');
+
+        // Upload handlers
+        uploadZone.addEventListener('click', () => audioFileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        audioFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileNameDisplay.textContent = `📄 ${file.name}`;
+            fileNameDisplay.classList.remove('hidden');
+            transcribeBtn.disabled = false;
+        }
+
+        // Transcribe
+        transcribeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            const apiKey = document.getElementById('apiKey').value;
+            if (!apiKey) {
+                showError('Please enter your API secret key');
+                return;
+            }
+
+            hideAll();
+            loadingSection.classList.remove('hidden');
+
+            const formData = new FormData();
+            formData.append('audio_file', selectedFile);
+            formData.append('whisper_model', document.getElementById('whisperModel').value);
+            formData.append('device', document.getElementById('device').value);
+            formData.append('language', document.getElementById('language').value);
+            formData.append('task', document.getElementById('task').value);
+            formData.append('generate_summary', document.getElementById('generateSummary').checked);
+            formData.append('summary_model', document.getElementById('summaryModel').value);
+            formData.append('summary_style', document.getElementById('summaryStyle').value);
+            formData.append('extract_keywords', document.getElementById('extractKeywords').checked);
+
+            try {
+                const response = await fetch('/api/transcribe', {
+                    method: 'POST',
+                    headers: {
+                        'X-API-Key': apiKey
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data);
+                } else {
+                    showError(data.detail || 'Transcription failed');
+                }
+            } catch (error) {
+                showError(`Error: ${error.message}. Make sure the server is running.`);
+            } finally {
+                loadingSection.classList.add('hidden');
+            }
+        });
+
+        function displayResults(data) {
+            // Stats
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${data.language_detected || 'N/A'}</div>
+                    <div class="stat-label">Language</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.duration.toFixed(1)}s</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.processing_time.toFixed(1)}s</div>
+                    <div class="stat-label">Processing</div>
+                </div>
+            `;
+            document.getElementById('statsSection').innerHTML = statsHTML;
+
+            // Transcription
+            const transcriptionSection = document.getElementById('transcriptionSection');
+            const transcriptionText = document.getElementById('transcriptionText');
+            transcriptionText.textContent = data.transcription;
+            transcriptionSection.classList.remove('hidden');
+
+            // Summary
+            const summarySection = document.getElementById('summarySection');
+            const summaryText = document.getElementById('summaryText');
+            if (data.summary) {
+                summaryText.textContent = data.summary;
+                summarySection.classList.remove('hidden');
+            } else {
+                summarySection.classList.add('hidden');
+            }
+
+            // Keywords
+            const keywordsSection = document.getElementById('keywordsSection');
+            const keywordsList = document.getElementById('keywordsList');
+            if (data.keywords && data.keywords.length > 0) {
+                keywordsList.innerHTML = data.keywords.map(k => `<span class="keyword-tag">${k}</span>`).join('');
+                keywordsSection.classList.remove('hidden');
+            } else {
+                keywordsSection.classList.add('hidden');
+            }
+
+            resultSection.classList.remove('hidden');
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            errorSection.classList.remove('hidden');
+        }
+
+        function hideAll() {
+            resultSection.classList.add('hidden');
+            errorSection.classList.add('hidden');
+            loadingSection.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
